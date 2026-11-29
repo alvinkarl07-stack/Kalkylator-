@@ -1,15 +1,16 @@
-const resultat = math.evaluate("2 + 3 * 4"); 
-console.log()
-
+let uttyck = " ";
+let summaruta;
 
 function init(){
-    let buttons=Array.from(document.getElementsByClassName("buttons"));
-    buttons.addEventListener('click' , handleAction);
     let summaruta=document.getElementById("summaruta");
-
-    document.addEventListener('keydown' , function(event){
-          if (event.key === '1,2,3,4,5,6,,7,8,9,0,'){ 
-            handleAction()
+    document.querySelector(".buttons").addEventListener("click" , function(e){
+        if (e.target.tagName === "button"){
+            handleAction (e.target.textcontent.trim());
+        };
+    });
+    
+    document.addEventListener('keydown' , function(e){
+          
           }
           if (event.key === 'Enter'){
             sum();
@@ -17,17 +18,16 @@ function init(){
           
 }); }
 function handleAction(){
-    
-}
-function reset(){
-    document.addEventListener('keydown' , function(event){
-        if (event.key === 'r') {
-            window.location.reload(); 
+    append.summaruta
 }
 
-} )};
-function kalk(){
-    buttons
+function klick(){
+    summaruta=""
 }
+function kalk (){
+    let resultat=math.evaluate(summaruta.value);
+    resultat =summaruta.value;
+
+};
 
 window.onload = init;
