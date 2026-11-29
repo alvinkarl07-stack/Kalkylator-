@@ -1,18 +1,16 @@
-const math = require("./math");
-
 let uttryck = " ";
 let summaruta;
 
 function init(){
-    let summaruta=document.getElementById("summaruta");
+    summaruta=document.getElementById("summaruta");
     document.querySelector(".buttons").addEventListener("click" , function(e){
-        if (e.target.tagName === "button"){
-            handleAction (e.target.textcontent.trim());
+        if (e.target.tagName === "BUTTON"){
+            handleAction (e.target.textContent.trim());
         };
     });
     
     document.addEventListener('keydown' , function(e){
-        let k = e.key;
+        const k = e.key;
         if ("0123456789.+-^".includes(k) && k.length === 1) {
             handleAction(k);
         } else if (k === "*" || k === "x") {
@@ -39,8 +37,10 @@ function handleAction(v){
     } else if (v==="="){
         kalk();
         return
-    } else if (v==="-"){
+    } else if (v==="(-)"){
         uttryck +="-";
+    } else if (v === "x^2") {
+        uttryck += "^2";
     } else{
         uttryck +=v
     }
@@ -52,12 +52,12 @@ function kalk (){
     if (uttryck ==="")
         return;
     try {
-        let mathuttryck = uttryck.replace(/x/g, "*").replace(/÷/g, "/");
-        let resultat= math.evaluate(mathuttryck);
+        const mathuttryck = uttryck.replace(/x/g, "*").replace(/÷/g, "/")
+        const resultat= math.evaluate(mathuttryck);
         uttryck=String(math.round(resultat , 5));
     } catch {
         uttryck ="";
-        summaruta.textcontent = "ERROR";
+        summaruta.textContent = "ERROR";
         return;
     }
     summaruta.textContent=uttryck;
